@@ -7,13 +7,16 @@ import WindowsIcon from '../components/WindowsIcon.astro';
 import { DOWNLOAD_URL } from '../config';
 ---
 <Layout title="十九直播 - 直播整蛊软件与直播互动工具" description="十九直播是一款面向直播互动场景的桌面工具，支持礼物触发、视频播放、弹幕联动和直播辅助。">
-	<section class="product-hero">
+	<section id="top" class="product-hero">
 		<HeroScreenshot />
 		<div class="shell product-hero-grid">
 			<div class="product-hero-copy">
 				<h1>十九直播</h1>
 				<p>你的直播间玩法工具</p>
-				<a class="button button-primary download-address-button hero-download-button" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer"><span class="download-address-button-inner"><WindowsIcon /><span class="download-address-copy"><span>下载地址</span><small>支持win10及以上用户版本</small></span><span aria-hidden="true">↗</span></span></a>
+				<div class="hero-download-actions">
+					<a class="button button-primary download-address-button hero-download-button" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer"><span class="download-address-button-inner"><WindowsIcon /><span class="download-address-copy"><span>下载地址</span><small>支持win10及以上用户版本</small></span><span aria-hidden="true">↗</span></span></a>
+					<a class="button button-primary hero-download-secondary" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer"><WindowsIcon /><span>下载（备用）</span><span aria-hidden="true">↗</span></a>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -27,33 +30,405 @@ import { DOWNLOAD_URL } from '../config';
 	<section id="pricing" class="pricing-section" aria-labelledby="pricing-title">
 		<div class="shell">
 			<header class="pricing-heading">
-				<h2 id="pricing-title">卡密购买</h2>
+				<div class="pricing-title-wrap">
+					<h2 id="pricing-title">卡密购买</h2>
+					<span class="auto-delivery-badge">自动发货</span>
+				</div>
 				<p>选择适合你的授权时长</p>
 			</header>
 			<div class="pricing-grid">
 				<article class="pricing-card">
 					<h3>月卡</h3>
 					<p class="pricing-price"><strong>¥11</strong><span>/月</span></p>
-					<p class="pricing-duration">授权有效期 1 个月</p>
-					<button class="pricing-button" type="button" aria-disabled="true">立即购买</button>
+					<div class="pricing-details">
+						<p class="pricing-duration">授权有效期 30 天</p>
+						<ul class="pricing-benefits" aria-label="套餐权益"><li>玩法体验</li><li>会员教程</li><li>疑难解答 · 售后无忧</li></ul>
+					</div>
+					<button class="pricing-button" type="button" data-purchase-button data-plan-id="monthly" data-plan="月卡（30天）" data-amount="¥11">立即购买</button>
 				</article>
 				<article class="pricing-card pricing-card-featured">
 					<span class="pricing-badge">推荐</span>
 					<h3>年卡</h3>
 					<p class="pricing-price"><strong>¥50</strong><span>/年</span></p>
-					<p class="pricing-duration">授权有效期 1 年</p>
-					<button class="pricing-button" type="button" aria-disabled="true">立即购买</button>
+					<div class="pricing-details">
+						<p class="pricing-duration">授权有效期 365 天</p>
+						<ul class="pricing-benefits" aria-label="套餐权益"><li>玩法体验</li><li>会员教程</li><li>疑难解答 · 售后无忧</li></ul>
+					</div>
+					<button class="pricing-button" type="button" data-purchase-button data-plan-id="yearly" data-plan="年卡（365天）" data-amount="¥50">立即购买</button>
 				</article>
 				<article class="pricing-card">
 					<h3>永久授权</h3>
 					<p class="pricing-price"><strong>¥120</strong><span>/永久</span></p>
-					<p class="pricing-duration">一次激活，长期使用</p>
-					<button class="pricing-button" type="button" aria-disabled="true">立即购买</button>
+					<div class="pricing-details">
+						<p class="pricing-duration">授权有效期 3650 天（约 10 年）</p>
+						<ul class="pricing-benefits" aria-label="套餐权益"><li>玩法体验</li><li>会员教程</li><li>疑难解答 · 售后无忧</li></ul>
+					</div>
+					<button class="pricing-button" type="button" data-purchase-button data-plan-id="lifetime" data-plan="永久授权（3650天）" data-amount="¥120">立即购买</button>
 				</article>
 			</div>
 			<p class="pricing-note">卡密激活后不支持退款</p>
 		</div>
 	</section>
+	<dialog class="purchase-dialog" data-purchase-dialog aria-labelledby="purchase-dialog-title">
+		<div class="purchase-dialog-panel">
+			<button class="purchase-dialog-close" type="button" data-purchase-close aria-label="关闭购买弹窗"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg></button>
+			<h2 id="purchase-dialog-title">确认购买</h2>
+			<dl class="purchase-summary">
+				<div><dt>当前选择</dt><dd data-purchase-plan></dd></div>
+				<div><dt>支付金额</dt><dd class="purchase-amount-group"><span class="purchase-amount-hint">请扫码并按页面显示金额付款，金额需精确到分</span><span class="purchase-amount" data-purchase-amount></span></dd></div>
+			</dl>
+			<div class="purchase-qr-placeholder" data-purchase-qr-frame>
+				<img data-purchase-qr src="/images/alipay-fixed-qr.png" alt="支付宝固定收款二维码" hidden>
+				<span class="purchase-status" data-purchase-status role="status"><span class="purchase-spinner" data-purchase-spinner aria-hidden="true" hidden></span><span data-purchase-status-text>正在创建订单</span><span class="purchase-status-dots" data-purchase-status-dots aria-hidden="true" hidden><i></i><i></i><i></i></span><span data-purchase-status-countdown hidden></span></span>
+				<div class="purchase-payment-success" data-purchase-payment-success role="status" hidden>
+					<span class="purchase-payment-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></span>
+					<span>付款成功</span>
+					<button class="purchase-card-view-button" type="button" data-purchase-card hidden>查看卡密</button>
+				</div>
+			</div>
+			<div class="purchase-method"><img src="/images/alipay-logo.png" alt="支付宝" width="617" height="286"></div>
+			<p class="purchase-refund-note"><span class="purchase-refund-icon" aria-hidden="true">!</span><span>卡密激活后不支持退款</span></p>
+		</div>
+	</dialog>
+	<dialog class="purchase-card-dialog" data-purchase-card-dialog aria-labelledby="purchase-card-dialog-title">
+		<div class="purchase-card-dialog-panel">
+			<button class="purchase-dialog-close" type="button" data-card-dialog-close aria-label="关闭卡密信息"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"></path></svg></button>
+			<h2 id="purchase-card-dialog-title">卡密信息</h2>
+			<p>请妥善保存卡密，激活后不支持退款</p>
+			<code data-purchase-card-code></code>
+			<button class="purchase-copy-button" type="button" data-copy-card>快速复制</button>
+		</div>
+	</dialog>
+	<script>
+		interface PendingPaymentOrder {
+			orderId: string;
+			receiptToken: string;
+			planId: string;
+			planName: string;
+			paymentAmount: string;
+			expiresAt: number;
+		}
+
+		const storageKey = 'dycast-active-payment-order';
+		const purchaseDialog = document.querySelector<HTMLDialogElement>('[data-purchase-dialog]');
+		const cardDialog = document.querySelector<HTMLDialogElement>('[data-purchase-card-dialog]');
+		const planLabel = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-plan]');
+		const amountLabel = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-amount]');
+		const qrImage = purchaseDialog?.querySelector<HTMLImageElement>('[data-purchase-qr]');
+		const status = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-status]');
+		const statusText = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-status-text]');
+		const spinner = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-spinner]');
+		const statusDots = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-status-dots]');
+		const countdownLabel = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-status-countdown]');
+		const paymentSuccess = purchaseDialog?.querySelector<HTMLElement>('[data-purchase-payment-success]');
+		const viewCardButton = purchaseDialog?.querySelector<HTMLButtonElement>('[data-purchase-card]');
+		const cardCode = cardDialog?.querySelector<HTMLElement>('[data-purchase-card-code]');
+		let activeOrder: PendingPaymentOrder | null = readStoredOrder();
+		let orderStatus = 'pending';
+		let pollTimer: number | undefined;
+		let countdownTimer: number | undefined;
+		let pollingFailed = false;
+
+		function isRecord(value: unknown): value is Record<string, unknown> {
+			return typeof value === 'object' && value !== null;
+		}
+
+		function isPendingPaymentOrder(value: unknown): value is PendingPaymentOrder {
+			if (!isRecord(value)) return false;
+			return typeof value.orderId === 'string'
+				&& typeof value.receiptToken === 'string'
+				&& typeof value.planId === 'string'
+				&& typeof value.planName === 'string'
+				&& typeof value.paymentAmount === 'string'
+				&& typeof value.expiresAt === 'number';
+		}
+
+		function readStoredOrder(): PendingPaymentOrder | null {
+			try {
+				const stored = localStorage.getItem(storageKey);
+				if (!stored) return null;
+				const parsed: unknown = JSON.parse(stored);
+				if (isPendingPaymentOrder(parsed)) return parsed;
+				console.error('[purchase] Stored payment order has an invalid shape');
+				localStorage.removeItem(storageKey);
+			} catch (error) {
+				console.error('[purchase] Failed to read stored payment order', error);
+				try {
+					localStorage.removeItem(storageKey);
+				} catch (removeError) {
+					console.error('[purchase] Failed to remove invalid stored payment order', removeError);
+				}
+			}
+			return null;
+		}
+
+		function saveStoredOrder(order: PendingPaymentOrder): void {
+			try {
+				localStorage.setItem(storageKey, JSON.stringify(order));
+			} catch (error) {
+				console.error('[purchase] Failed to save payment order', error);
+				setStatus('订单已创建，但本机无法保存订单信息；请保持此页面打开并完成付款。');
+			}
+		}
+
+		function clearStoredOrder(): void {
+			try {
+				localStorage.removeItem(storageKey);
+			} catch (error) {
+				console.error('[purchase] Failed to clear stored payment order', error);
+			}
+		}
+
+		function setStatus(message: string, countdown?: string): void {
+			if (statusText) statusText.textContent = message;
+			if (status) status.hidden = false;
+			if (spinner) spinner.hidden = message !== '正在创建订单';
+			if (statusDots) statusDots.hidden = !countdown;
+			if (countdownLabel) {
+				countdownLabel.textContent = countdown ? `剩余 ${countdown}` : '';
+				countdownLabel.hidden = !countdown;
+			}
+		}
+
+		function showPaymentStatus(): void {
+			if (qrImage) qrImage.hidden = true;
+			if (status) status.hidden = false;
+			if (paymentSuccess) paymentSuccess.hidden = true;
+		}
+
+		function showPaymentQr(): void {
+			if (qrImage) qrImage.hidden = false;
+			if (status) status.hidden = false;
+			if (paymentSuccess) paymentSuccess.hidden = true;
+		}
+
+		function stopPolling(): void {
+			if (pollTimer !== undefined) window.clearInterval(pollTimer);
+			if (countdownTimer !== undefined) window.clearInterval(countdownTimer);
+			pollTimer = undefined;
+			countdownTimer = undefined;
+		}
+
+		function getCountdown(): string | undefined {
+			if (!activeOrder || !Number.isFinite(activeOrder.expiresAt)) return undefined;
+			const secondsLeft = Math.max(0, Math.ceil((activeOrder.expiresAt * 1000 - Date.now()) / 1000));
+			return `${Math.floor(secondsLeft / 60).toString().padStart(2, '0')}:${(secondsLeft % 60).toString().padStart(2, '0')}`;
+		}
+
+		function updateCountdown(): void {
+			if (!activeOrder || orderStatus !== 'pending') return;
+			const countdown = getCountdown();
+			if (!countdown) {
+				setStatus(pollingFailed ? '暂时无法查询支付状态，正在重试…' : '正在获取订单倒计时…');
+				return;
+			}
+			if (countdown === '00:00') {
+				setStatus('支付时间已结束，正在确认订单状态…');
+				return;
+			}
+			const message = pollingFailed
+				? '暂时无法查询支付状态，正在重试…'
+				: '等待付款';
+			setStatus(message, countdown);
+		}
+
+		async function requestApi(url: string, init?: RequestInit): Promise<Record<string, unknown>> {
+			const response = await fetch(url, init);
+			let payload: unknown;
+			try {
+				payload = await response.json();
+			} catch (error) {
+				console.error('[purchase] API returned invalid JSON', error);
+				throw new Error('支付服务返回了无效响应，请稍后重试');
+			}
+			if (!isRecord(payload)) throw new Error('支付服务返回了无效响应，请稍后重试');
+			if (!response.ok || payload.ok !== true) {
+				throw new Error(typeof payload.message === 'string' ? payload.message : `支付请求失败（HTTP ${response.status}）`);
+			}
+			return payload;
+		}
+
+		function renderIssuedOrder(code: string): void {
+			orderStatus = 'issued';
+			pollingFailed = false;
+			if (cardCode) cardCode.textContent = code;
+			if (viewCardButton) viewCardButton.hidden = false;
+			if (qrImage) qrImage.hidden = true;
+			if (status) status.hidden = true;
+			if (paymentSuccess) paymentSuccess.hidden = false;
+			stopPolling();
+		}
+
+		function renderExistingOrder(): void {
+			if (!activeOrder) return;
+			if (planLabel) planLabel.textContent = activeOrder.planName;
+			if (amountLabel) amountLabel.textContent = `¥${activeOrder.paymentAmount}`;
+			showPaymentQr();
+		}
+
+		async function pollOrder(): Promise<void> {
+			if (!activeOrder) return;
+			try {
+				const result = await requestApi(`/api/payments/orders/${encodeURIComponent(activeOrder.orderId)}`, {
+					headers: { 'X-Order-Token': activeOrder.receiptToken },
+					cache: 'no-store',
+				});
+				pollingFailed = false;
+				if (typeof result.expiresAt === 'number' && Number.isFinite(result.expiresAt)) {
+					activeOrder.expiresAt = result.expiresAt;
+					saveStoredOrder(activeOrder);
+				}
+				if (result.status === 'issued' && typeof result.code === 'string') {
+					renderIssuedOrder(result.code);
+					return;
+				}
+				if (result.status === 'expired' || result.status === 'cancelled') {
+					orderStatus = result.status;
+					setStatus(result.status === 'expired' ? '订单已过期，请重新创建订单' : '原订单已取消，请重新选择套餐');
+					activeOrder = null;
+					clearStoredOrder();
+					stopPolling();
+					return;
+				}
+				if (result.status !== 'pending') throw new Error('支付服务返回了未知订单状态');
+				orderStatus = 'pending';
+				updateCountdown();
+			} catch (error) {
+				pollingFailed = true;
+				const message = error instanceof Error ? error.message : '网络请求失败';
+				setStatus(`暂时无法查询支付状态：${message}；正在重试…`, getCountdown());
+			}
+		}
+
+		function startPolling(): void {
+			stopPolling();
+			pollingFailed = false;
+			updateCountdown();
+			void pollOrder();
+			pollTimer = window.setInterval(() => void pollOrder(), 2500);
+			countdownTimer = window.setInterval(updateCountdown, 1000);
+		}
+
+		async function cancelActiveOrder(order: PendingPaymentOrder): Promise<void> {
+			await requestApi(`/api/payments/orders/${encodeURIComponent(order.orderId)}/cancel`, {
+				method: 'POST',
+				headers: { 'X-Order-Token': order.receiptToken },
+			});
+		}
+
+		document.querySelectorAll<HTMLButtonElement>('[data-purchase-button]').forEach((button) => {
+			button.addEventListener('click', async () => {
+				if (!purchaseDialog || !planLabel || !amountLabel || !qrImage) return;
+				if (!purchaseDialog.open) purchaseDialog.showModal();
+				showPaymentStatus();
+				qrImage.hidden = true;
+				if (viewCardButton) viewCardButton.hidden = true;
+				setStatus('正在创建订单');
+
+				const planId = button.dataset.planId;
+				if (!planId) {
+					setStatus('套餐信息无效，请刷新页面后重试');
+					return;
+				}
+
+				if (activeOrder && activeOrder.planId !== planId && orderStatus !== 'issued') {
+					const previousOrder = activeOrder;
+					const confirmed = window.confirm(`当前有未完成的${previousOrder.planName}订单。切换后旧二维码将失效；如果已付款，请勿取消。确定取消旧订单并创建所选套餐吗？`);
+					if (!confirmed) {
+						renderExistingOrder();
+						startPolling();
+						return;
+					}
+					button.disabled = true;
+					try {
+						await cancelActiveOrder(previousOrder);
+					} catch (error) {
+						renderExistingOrder();
+						startPolling();
+						setStatus(error instanceof Error ? error.message : '旧订单取消失败，请稍后重试');
+						button.disabled = false;
+						return;
+					}
+					button.disabled = false;
+					stopPolling();
+					activeOrder = null;
+					clearStoredOrder();
+					orderStatus = 'cancelled';
+				}
+
+				if (activeOrder && activeOrder.planId === planId) {
+					renderExistingOrder();
+					startPolling();
+					return;
+				}
+
+				stopPolling();
+				activeOrder = null;
+				clearStoredOrder();
+				planLabel.textContent = button.dataset.plan ?? '';
+				amountLabel.textContent = button.dataset.amount ?? '';
+				setStatus('正在创建订单');
+				button.disabled = true;
+				try {
+					const result = await requestApi('/api/payments/orders', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({ planId }),
+					});
+					if (typeof result.orderId !== 'string'
+						|| typeof result.receiptToken !== 'string'
+						|| typeof result.planId !== 'string'
+						|| typeof result.planName !== 'string'
+						|| typeof result.paymentAmount !== 'string'
+						|| typeof result.expiresAt !== 'number') {
+						throw new Error('支付服务返回的订单信息不完整');
+					}
+					activeOrder = {
+						orderId: result.orderId,
+						receiptToken: result.receiptToken,
+						planId: result.planId,
+						planName: result.planName,
+						paymentAmount: result.paymentAmount,
+						expiresAt: result.expiresAt,
+					};
+					orderStatus = 'pending';
+					saveStoredOrder(activeOrder);
+					planLabel.textContent = result.planName;
+					amountLabel.textContent = `¥${result.paymentAmount}`;
+					showPaymentQr();
+					setStatus('请使用支付宝扫码付款');
+					startPolling();
+				} catch (error) {
+					setStatus(error instanceof Error ? error.message : '创建支付订单失败，请稍后重试');
+				} finally {
+					button.disabled = false;
+				}
+			});
+		});
+
+		viewCardButton?.addEventListener('click', () => {
+			if (cardDialog && !cardDialog.open) cardDialog.showModal();
+		});
+		cardDialog?.querySelector<HTMLButtonElement>('[data-card-dialog-close]')?.addEventListener('click', () => cardDialog.close());
+		cardDialog?.addEventListener('click', (event) => {
+			if (event.target === cardDialog) cardDialog.close();
+		});
+		cardDialog?.querySelector<HTMLButtonElement>('[data-copy-card]')?.addEventListener('click', async (event) => {
+			const copyButton = event.currentTarget;
+			if (!(copyButton instanceof HTMLButtonElement) || !cardCode?.textContent) return;
+			try {
+				await navigator.clipboard.writeText(cardCode.textContent);
+				copyButton.textContent = '已复制';
+			} catch (error) {
+				console.error('[purchase] Failed to copy issued card code', error);
+				copyButton.textContent = '复制失败，请手动复制';
+			}
+		});
+		purchaseDialog?.querySelector<HTMLButtonElement>('[data-purchase-close]')?.addEventListener('click', () => purchaseDialog.close());
+		purchaseDialog?.addEventListener('click', (event) => {
+			if (event.target === purchaseDialog) purchaseDialog.close();
+		});
+	</script>
 	<section class="platforms-section" aria-labelledby="platforms-title">
 		<div class="shell">
 			<header class="platforms-heading">
