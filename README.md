@@ -1,10 +1,10 @@
-# Astro Starter Kit: Minimal
+# 十九直播
 
-```sh
-npm create astro@latest -- --template minimal
-```
+官网：[十九直播官网](https://dycast-website.pages.dev)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+十九直播是一款面向直播互动场景的桌面工具，支持礼物触发、视频播放、弹幕联动和直播辅助。
+
+本仓库是官网源码（Astro + Cloudflare Pages）。
 
 ## 🚀 Project Structure
 
