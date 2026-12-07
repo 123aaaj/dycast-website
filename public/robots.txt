@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dycast-website.pages.dev/sitemap.xml
+Sitemap: https://www.kk.wuaze.com/sitemap.xml
