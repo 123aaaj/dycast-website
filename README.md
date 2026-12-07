@@ -1,7 +1,7 @@
 # 十九直播
 
-官网：[十九直播](https://19live.eu.cc)
-备用地址：[www.19live.wuaze.com](https://www.19live.wuaze.com)
+官网：[十九直播](https://www.kk.wuaze.com)
+备用地址：[19live.eu.cc](https://19live.eu.cc) · [www.19live.wuaze.com](https://www.19live.wuaze.com)
 
 十九直播是一款面向直播互动场景的桌面工具，支持礼物触发、视频播放、弹幕联动和直播辅助。
 
