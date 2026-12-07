@@ -1,5 +1,5 @@
 ---
-import { DOWNLOAD_URL } from '../config';
+import { DOWNLOAD_URL, TUTORIAL_URL } from '../config';
 import WindowsIcon from './WindowsIcon.astro';
 ---
 <header class="site-header">
@@ -8,13 +8,13 @@ import WindowsIcon from './WindowsIcon.astro';
       <img src="/images/logo.png" alt="" width="42" height="42" />
       <span>十九直播</span>
     </a>
-    <a class="nav-download is-hidden" data-sticky-download href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" aria-label="下载地址" aria-hidden="true" tabindex="-1">
+    <a class="nav-download is-hidden" data-sticky-download data-download-link href={DOWNLOAD_URL} aria-label="下载地址" aria-hidden="true" tabindex="-1">
       <span class="download-address-button-inner"><WindowsIcon /><span>下载地址</span></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav id="site-nav" class="site-nav" aria-label="主导航">
       <a href="/#top">首页</a>
-      <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">使用教程</a>
+      <a href={TUTORIAL_URL} target="_blank" rel="noopener noreferrer">使用教程</a>
       <a href="/#pricing">卡密激活</a>
     </nav>
   </div>
