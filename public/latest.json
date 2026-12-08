@@ -1,0 +1,11 @@
+{
+  "version": "1.5.129",
+  "notes": "修复",
+  "pub_date": "2026-12-08T10:48:24Z",
+  "platforms": {
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSM1pHcnc4L0Q1UjB6b3NkeTlRRVlLc01OZHNjNGtkVmg4UXhaMGExZDBWdmF2ZnFDN0dXTENmY0Y4bkJNNDN0QXErazNkVk9paUh4WEpFYzNyT3QvRWFzeWNjN2RQdndzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzI2MjgzCWZpbGU65Y2B5Lmd55u05pKtXzEuNS4xMjlfeDY0LXNldHVwLmV4ZQppSk5LTWE0dDFKWXg1Rk5wRVN1dW1Vck1pVlIzZHFMQi8wcS9sYzZrOG5DNSswOWdUVjhDRTlPN0dQQWtVTmRjd0RuNlNXa1F0SVR3WEtoTytUL3hDQT09Cg==",
+      "url": "https://gitcode.com/llb1111xxx/19live-updates/releases/download/v1.5.129/_1.5.129_x64-setup.exe"
+    }
+  }
+}
