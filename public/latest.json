@@ -1,11 +1,11 @@
 {
-  "version": "1.5.132",
+  "version": "1.5.133",
   "notes": "更新",
-  "pub_date": "2026-12-09T03:32:12Z",
+  "pub_date": "2026-12-09T16:55:27Z",
   "platforms": {
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSM1pHcnc4L0Q1UjZZVXM5WFF0TkJjcDVVSjl6ZFZPdUFnZUE0VGREeWNuanhmYUp6OEErUnJPRjZhK1ltYUFFSWo0elQxTjYybHhYdnlFVjliZlVUM1RxTS9CK2xkVUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Nzg2Njk4CWZpbGU65Y2B5Lmd55u05pKtXzEuNS4xMzJfeDY0LXNldHVwLmV4ZQpOUVJGNHo0OCthUksvSUdtV2xzVUhvOE5XNTN6cTFKRWdYbHBZTnp3SEFQejlyYmxJRCtjT0NUYVlOZmhZOWt0OVh5VWdGSnJ3ZE12YXdlNFV4dXpDdz09Cg==",
-      "url": "https://gitcode.com/llb1111xxx/19live-updates/releases/download/v1.5.132/_1.5.132_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSM1pHcnc4L0Q1UjVZQ2p0OHpjQjFIRVFkSkw5d1BkZDZ3Lzk4Yk1SWk14c082dEhKbS93TFN1eVRBekdYZ3FPc3gxcHgwS3lOenNoZEs0UHplNmxIK3BjUUcwcEh1Y2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODM0NzI1CWZpbGU65Y2B5Lmd55u05pKtXzEuNS4xMzNfeDY0LXNldHVwLmV4ZQpzMFNKSHhKQmJnT0RVQ0ZYRkNtaFdKVFpkcFFSalh6ajM3RTl1ZHl5VDNWdFFCQTV1VTE3NWJtTVdTd2lEWFJjaE92Wk9XbG9ZYUJHNkQ4YnRONEFEdz09Cg==",
+      "url": "https://gitcode.com/llb1111xxx/19live-updates/releases/download/v1.5.133/_1.5.133_x64-setup-48344559996.exe"
     }
   }
 }
